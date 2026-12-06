@@ -1,0 +1,209 @@
+:root {
+  /* Pastel color palette - pink, cream, lavender, champagne-gold */
+  --cream: #FFF8F0;
+  --cream-warm: #FFEFE0;
+  --pink-blush: #F8C8D8;
+  --pink-soft: #FADDDD;
+  --pink-deep: #E8A8B8;
+  --lavender-light: #E8E0F8;
+  --lavender-soft: #D8D0E8;
+  --lavender-deep: #B8A8D8;
+  --champagne-gold: #F4D58D;
+  --champagne-light: #F8E8B8;
+  --champagne-deep: #E4C078;
+  --gold-shimmer: #F0C860;
+
+  /* Semantic colors */
+  --bg: var(--cream);
+  --bg-warm: var(--cream-warm);
+  --text: #4A4058;
+  --text-soft: #6B6078;
+  --text-dark: #3A3048;
+  --border: var(--lavender-soft);
+  --border-warm: var(--pink-soft);
+
+  /* Cake colors */
+  --cake-layer-1: #F5D0C0;
+  --cake-layer-2: #F0C8B8;
+  --cake-layer-3: #E8C0B0;
+  --frosting: #FFF0F5;
+  --frosting-shadow: #F0D8E0;
+  --candle-body: #FF6B8A;
+  --candle-flame: #FFD700;
+  --candle-flame-glow: #FFAA00;
+  --decoration-1: #F8C8D8;
+  --decoration-2: #D8C8F8;
+  --decoration-3: #F4D58D;
+
+  /* Typography */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Consolas, monospace;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-soft: 0 2px 8px rgba(180, 160, 200, 0.15);
+  --shadow-medium: 0 8px 24px rgba(180, 160, 200, 0.2);
+  --shadow-strong: 0 16px 48px rgba(180, 160, 200, 0.25);
+  --shadow-glow: 0 0 32px rgba(244, 213, 141, 0.4);
+  --shadow-pink: 0 8px 32px rgba(248, 200, 216, 0.3);
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 300ms ease-out;
+  --transition-slow: 500ms ease-out;
+  --transition-bounce: 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  background: var(--bg);
+  font-family: var(--font-ui);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+    --transition-slow: 0ms;
+    --transition-bounce: 0ms;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--cream-warm) 50%, var(--lavender-light) 100%);
+  background-attachment: fixed;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.2;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+button {
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  color: var(--pink-deep);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--champagne-deep);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:focus-visible {
+  outline: 3px solid var(--champagne-gold);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Selection styles */
+::selection {
+  background: var(--pink-blush);
+  color: var(--text-dark);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--lavender-soft);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--lavender-deep);
+}
